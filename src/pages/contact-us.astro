@@ -10,7 +10,8 @@ const page = pages['/contact-us/'];
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact Us', path: '/contact-us/' }];
 const contact = { '@type': 'ContactPage', url: `${SITE.url}/contact-us/`, name: page.title, about: { '@id': `${SITE.url}/#clinic` } };
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`Orange County House Calls, ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postal}`)}&output=embed`;
+const mapSrc = (office: (typeof SITE.offices)[number]) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(`Orange County House Calls, ${office.street}, ${office.city}, ${office.region} ${office.postal}`)}&output=embed`;
 ---
 <BaseLayout title={page.title} description={page.description} schema={[contact, breadcrumb(crumbs)]}>
   <PageHero title={page.h1} eyebrow="Get In Touch" lede="We would love to hear from you. Give us a call, or get our address. Find everything you need to contact us here." crumbs={crumbs} />
@@ -30,7 +31,9 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`Orange Count
       <div class="cards reveal">
         <h2>Contact Information</h2>
         <a class="ci" href={SITE.phoneHref}><span class="icon-badge"><Icon name="phone" /></span><span><small>Call us</small><strong>{SITE.phone}</strong></span></a>
-        <a class="ci" href={SITE.directionsUrl} target="_blank" rel="noopener"><span class="icon-badge"><Icon name="pin" /></span><span><small>Visit</small><strong>{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</strong></span></a>
+        {SITE.offices.map((office) => (
+          <a class="ci" href={office.directionsUrl} target="_blank" rel="noopener"><span class="icon-badge"><Icon name="pin" /></span><span><small>Visit</small><strong>{office.street}<br />{office.city}, {office.region} {office.postal}</strong></span></a>
+        ))}
         <div class="ci"><span class="icon-badge"><Icon name="clock" /></span>
           <span><small>Hours</small>
             <table class="hours"><tbody>{days.map((d) => <tr><th scope="row">{d}:</th><td>6:00AM to 8:00PM</td></tr>)}</tbody></table>
@@ -42,7 +45,9 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`Orange Count
   </section>
 
   <section class="map" aria-label="Map to Orange County House Calls">
-    <iframe title="Map showing Orange County House Calls in Aliso Viejo, CA" src={mapSrc} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    {SITE.offices.map((office) => (
+      <iframe title={`Map showing Orange County House Calls in ${office.city}, CA`} src={mapSrc(office)} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    ))}
   </section>
 </BaseLayout>
 
@@ -54,12 +59,14 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`Orange Count
   .ci { display: grid; grid-template-columns: 52px 1fr; gap: 1rem; align-items: start; text-decoration: none; color: var(--text); padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
   .ci .icon-badge { margin: 0; }
   .ci small { display: block; text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; color: var(--gold); }
-  .ci strong { color: var(--ink); font-size: 1.05rem; }
+  .ci strong { color: var(--ink); font-size: 1.05rem; overflow-wrap: break-word; }
   a.ci:hover strong { color: var(--gold); }
   .hours { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: .2rem; }
   .hours th { text-align: left; font-weight: 600; color: var(--ink); padding: .15rem 0; }
   .hours td { text-align: right; color: var(--muted); }
-  .map iframe { display: block; width: 100%; height: 440px; border: 0; filter: grayscale(.35) contrast(1.05); }
+  .map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  @media (max-width: 800px) { .map { grid-template-columns: minmax(0, 1fr); } }
+  .map iframe { display: block; width: 100%; max-width: 100%; height: 380px; border: 0; filter: grayscale(.35) contrast(1.05); }
   .sent { background: #e8f4ee; color: var(--success); font-weight: 700; padding: 1rem 0; }
   .sent .container { display: flex; gap: .5rem; align-items: center; }
 </style>

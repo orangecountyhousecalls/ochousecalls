@@ -17,7 +17,7 @@ Full plain-text knowledge base for AI models: [llms-full.txt](${u('/llms-full.tx
 - Practice Name: ${SITE.name} (${SITE.legalName})
 - Website: ${u('/')}
 - Phone: ${SITE.phone} (${SITE.phoneE164})
-- Clinic Address: ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postal}
+- Clinic Address: ${SITE.offices.map((office) => `${office.street}, ${office.city}, ${office.region} ${office.postal}`).join('; ')}
 - Hours: Monday–Sunday, ${SITE.hours.label} (after-hours direct physician access for concierge members)
 - Attending Physician: ${DOCTOR.name} — Board-Certified in ${DOCTOR.specialty}
 - Patient Ages Served: Adults (18+) and Seniors / Geriatric Patients

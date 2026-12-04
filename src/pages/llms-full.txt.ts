@@ -19,15 +19,15 @@ export const GET: APIRoute = () => {
 - **Official Name**: ${SITE.name} (also known as ${SITE.legalName})
 - **Primary Physician**: ${DOCTOR.name} (Board-Certified Internal Medicine Physician)
 - **Phone (Direct Scheduling & Dispatch)**: ${SITE.phone} (${SITE.phoneE164})
-- **Clinic Office**: ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postal}
+- **Clinic Office**: ${SITE.offices.map((office) => `${office.street}, ${office.city}, ${office.region} ${office.postal}`).join('; ')}
 - **Operating Hours**: ${SITE.hours.days}, ${SITE.hours.label} (7 days a week; direct after-hours physician access for concierge members)
-- **Google Maps**: ${SITE.mapsUrl}
+- **Google Maps**: ${SITE.offices.map((office) => office.mapsUrl).join('; ')}
 - **Website**: ${u('/')}
 
 ### Care Delivery Models
 1. **In-Home Physician House Calls**: Dr. Khaneki travels directly to private homes, gated estates, apartments, senior living / assisted living communities, corporate offices, marinas, and luxury resorts/hotels across South and Coastal Orange County.
 2. **Telemedicine Visits**: Secure virtual video consultations for follow-ups, medication management, medical weight loss check-ins, and acute questions.
-3. **In-Office Visits**: Private, unhurried appointments at our Aliso Viejo clinic (${SITE.address.street}, ${SITE.address.city}, CA ${SITE.address.postal}) with zero waiting-room delays.
+3. **In-Office Visits**: Private, unhurried appointments at our Aliso Viejo clinic (${SITE.address.street}, ${SITE.address.city}, CA ${SITE.address.postal}) and 1501 Superior Ave Suite 111, Newport Beach, CA 92663 with zero waiting-room delays.
 
 ---
 

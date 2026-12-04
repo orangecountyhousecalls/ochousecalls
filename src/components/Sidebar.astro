@@ -47,8 +47,14 @@ const { related = [], toc = [] } = Astro.props;
 
   <div class="side__card">
     <h2 class="side__h">Visit our office</h2>
-    <p class="side__addr"><Icon name="pin" size={16} /> {SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>
-    <a href={SITE.directionsUrl} target="_blank" rel="noopener" class="side__dir">Get directions <Icon name="arrow" size={14} /></a>
+    <div class="side__offices">
+      {SITE.offices.map((office) => (
+        <div>
+          <p class="side__addr"><Icon name="pin" size={16} /> <span>{office.street}<br />{office.city}, {office.region} {office.postal}</span></p>
+          <a href={office.directionsUrl} target="_blank" rel="noopener" class="side__dir">Get directions <Icon name="arrow" size={14} /></a>
+        </div>
+      ))}
+    </div>
   </div>
 </aside>
 
@@ -70,7 +76,9 @@ const { related = [], toc = [] } = Astro.props;
   .side__links a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); font-size: .92rem; font-weight: 600; color: var(--ink); text-decoration: none; }
   .side__links li:last-child a { border: 0; }
   .side__links a:hover { color: var(--gold); }
-  .side__addr { display: flex; gap: .5rem; font-size: .92rem; margin-bottom: .6rem; }
+  .side__offices { display: grid; gap: .9rem; }
+  .side__addr { display: flex; gap: .5rem; font-size: .92rem; margin-bottom: .6rem; min-width: 0; }
+  .side__addr span { min-width: 0; }
   .side__addr :global(svg) { color: var(--gold); margin-top: .3rem; flex: none; }
   .side__dir { font-weight: 700; font-size: .9rem; display: inline-flex; gap: .35rem; align-items: center; text-decoration: none; }
   .side__avail { display: flex; align-items: center; gap: .5rem; font-size: .8rem !important; font-weight: 700; color: #e6ebf1; margin: .2rem 0 0 !important; }

@@ -15,9 +15,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <Icon name="home" size={15} /> House Calls in {cityName}, CA — We Come to Your Door
       </span>
     ) : (
-      <a href={SITE.directionsUrl} target="_blank" rel="noopener" class="topbar__item">
-        <Icon name="pin" size={15} /> {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postal}
-      </a>
+      <span class="topbar__locs">
+        {SITE.offices.map((office) => (
+          <a href={office.directionsUrl} target="_blank" rel="noopener" class="topbar__item">
+            <Icon name="pin" size={15} />
+            <span class="topbar__addr"><span>{office.street},</span> <span>{office.city}, {office.region} {office.postal}</span></span>
+          </a>
+        ))}
+      </span>
     )}
     <span class="topbar__item hide-sm"><Icon name="clock" size={15} /> Open 7 days · {SITE.hours.label}</span>
     <a href={SITE.phoneHref} class="topbar__item topbar__phone"><Icon name="phone" size={15} /> {SITE.phone}</a>
@@ -91,12 +96,19 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <style>
   .topbar { background: #10233c; color: #dce5f0; font-size: .82rem; border-bottom: 1px solid rgba(214, 184, 120, .24); }
-  .topbar__inner { display: flex; gap: 1.5rem; justify-content: space-between; align-items: center; min-height: 40px; }
-  .topbar__item { display: inline-flex; align-items: center; gap: .45rem; color: inherit; text-decoration: none; }
-  .topbar__item :global(svg) { color: var(--gold-2); }
+  .topbar__inner { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; justify-content: space-between; align-items: center; min-height: 40px; padding-block: .35rem; }
+  .topbar__locs { display: flex; flex-wrap: wrap; gap: .15rem 1.15rem; align-items: center; min-width: 0; flex: 1 1 auto; }
+  .topbar__item { display: inline-flex; align-items: center; gap: .45rem; color: inherit; text-decoration: none; min-width: 0; }
+  .topbar__addr { min-width: 0; }
+  .topbar__addr span { white-space: nowrap; }
+  .topbar__item :global(svg) { color: var(--gold-2); flex: none; }
   .topbar a:hover { color: var(--gold-2); }
-  .topbar__phone { font-weight: 700; color: #fff; margin-left: auto; }
-  @media (max-width: 760px) { .hide-sm { display: none; } .topbar__inner { font-size: .76rem; gap: .75rem; } }
+  .topbar__phone { font-weight: 700; color: #fff; margin-left: auto; flex: none; }
+  @media (max-width: 1100px) {
+    .topbar__locs { flex-direction: column; align-items: flex-start; gap: .1rem; }
+  }
+  @media (max-width: 760px) { .hide-sm { display: none; } .topbar__inner { font-size: .76rem; gap: .35rem .75rem; } }
+  @media (max-width: 640px) { .topbar__addr span { white-space: normal; } }
   @media (max-width: 520px) { .topbar__inner > :first-child { display: none; } .topbar__phone { margin: 0 auto; } }
 
   .site-header {

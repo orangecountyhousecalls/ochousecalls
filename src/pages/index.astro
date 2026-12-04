@@ -314,7 +314,17 @@ const audiences = ['Busy professionals', 'Seniors & their families', 'Patients w
       <div class="info reveal">
         <div class="info__row">
           <span class="icon-badge"><Icon name="pin" /></span>
-          <div><h3>Location</h3><p>{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p><a href={SITE.directionsUrl} target="_blank" rel="noopener">Get Directions →</a></div>
+          <div>
+            <h3>Location</h3>
+            <div class="info__locs">
+              {SITE.offices.map((office) => (
+                <div>
+                  <p>{office.street}<br />{office.city}, {office.region} {office.postal}</p>
+                  <a href={office.directionsUrl} target="_blank" rel="noopener">Get Directions →</a>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
         <div class="info__row">
           <span class="icon-badge"><Icon name="clock" /></span>
@@ -530,6 +540,8 @@ const audiences = ['Busy professionals', 'Seniors & their families', 'Patients w
   .info h3 { font-size: 1.3rem; margin-bottom: .3rem; }
   .info p { margin: 0 0 .3rem; }
   .info a { font-weight: 700; text-decoration: none; }
+  .info__locs { display: grid; gap: .9rem; min-width: 0; }
+  .info__locs p { overflow-wrap: break-word; }
   .info__phone { font-family: var(--font-display); font-size: 1.8rem; color: var(--ink); }
   .hours { border-collapse: collapse; width: 100%; font-size: .9rem; }
   .hours th { text-align: left; font-weight: 600; color: var(--ink); padding: .2rem 0; }
