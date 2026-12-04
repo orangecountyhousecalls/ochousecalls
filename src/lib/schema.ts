@@ -15,6 +15,15 @@ const address = {
   addressCountry: SITE.address.country,
 };
 
+const address2 = {
+  '@type': 'PostalAddress',
+  streetAddress: SITE.address2.street,
+  addressLocality: SITE.address2.city,
+  addressRegion: SITE.address2.region,
+  postalCode: SITE.address2.postal,
+  addressCountry: SITE.address2.country,
+};
+
 /** Site-wide graph: MedicalClinic + Physician + WebSite (included on every page) */
 export const baseGraph = (websiteDescription: string = SITE.tagline) => [
   {
@@ -51,6 +60,10 @@ export const baseGraph = (websiteDescription: string = SITE.tagline) => [
       { '@type': 'MedicalProcedure', name: 'Medical Weight Loss' },
       { '@type': 'MedicalProcedure', name: 'Personal Injury & Auto Accident Care' },
     ],
+    location: [
+      { '@type': 'Place', name: `${SITE.name} — Aliso Viejo`, address, geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng }, hasMap: SITE.mapsUrl },
+      { '@type': 'Place', name: `${SITE.name} — Newport Beach`, address: address2, hasMap: SITE.directionsUrl2 },
+    ],
     employee: { '@id': DOC_ID },
     founder: { '@id': DOC_ID },
     sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.google],
@@ -76,7 +89,7 @@ export const baseGraph = (websiteDescription: string = SITE.tagline) => [
     image: `${SITE.url}/images/dr-sina-khaneki.jpg`,
     url: `${SITE.url}/about/`,
     telephone: SITE.phoneE164,
-    address,
+    address: [address, address2],
     worksFor: { '@id': ORG_ID },
     alumniOf: DOCTOR.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
     memberOf: DOCTOR.memberships.map((m) => ({ '@type': 'Organization', name: m })),
@@ -134,7 +147,7 @@ export const medicalWebPage = (o: { path: string; title: string; description: st
 
 export const serviceSchema = (o: { name: string; path: string; description: string }) => ({
   '@type': 'MedicalProcedure',
-  name: `${o.name} in Aliso Viejo, CA`,
+  name: `${o.name} in Aliso Viejo & Newport Beach, CA`,
   description: o.description,
   url: `${SITE.url}${o.path}`,
   provider: { '@id': ORG_ID },
