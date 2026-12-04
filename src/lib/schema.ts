@@ -6,14 +6,20 @@ const ORG_ID = `${SITE.url}/#clinic`;
 const DOC_ID = `${SITE.url}/#physician`;
 const WEB_ID = `${SITE.url}/#website`;
 
-const address = {
+const addresses = SITE.offices.map((office) => ({
   '@type': 'PostalAddress',
-  streetAddress: SITE.address.street,
-  addressLocality: SITE.address.city,
-  addressRegion: SITE.address.region,
-  postalCode: SITE.address.postal,
-  addressCountry: SITE.address.country,
-};
+  streetAddress: office.street,
+  addressLocality: office.city,
+  addressRegion: office.region,
+  postalCode: office.postal,
+  addressCountry: office.country,
+}));
+
+const geos = SITE.offices.map((office) => ({
+  '@type': 'GeoCoordinates',
+  latitude: office.geo.lat,
+  longitude: office.geo.lng,
+}));
 
 /** Site-wide graph: MedicalClinic + Physician + WebSite (included on every page) */
 export const baseGraph = (websiteDescription: string = SITE.tagline) => [
@@ -31,9 +37,9 @@ export const baseGraph = (websiteDescription: string = SITE.tagline) => [
     priceRange: '$$$',
     paymentAccepted: 'Cash, Check',
     currenciesAccepted: 'USD',
-    address,
-    geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
-    hasMap: SITE.mapsUrl,
+    address: addresses,
+    geo: geos,
+    hasMap: SITE.offices.map((office) => office.mapsUrl),
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -76,7 +82,7 @@ export const baseGraph = (websiteDescription: string = SITE.tagline) => [
     image: `${SITE.url}/images/dr-sina-khaneki.jpg`,
     url: `${SITE.url}/about/`,
     telephone: SITE.phoneE164,
-    address,
+    address: addresses,
     worksFor: { '@id': ORG_ID },
     alumniOf: DOCTOR.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
     memberOf: DOCTOR.memberships.map((m) => ({ '@type': 'Organization', name: m })),

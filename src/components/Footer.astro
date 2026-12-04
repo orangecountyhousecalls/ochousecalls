@@ -69,11 +69,15 @@ const featured = [
       <h3 class="footer__h">Office</h3>
       <address class="footer__nap">
         <strong>{SITE.name}</strong>
-        <a href={SITE.directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={16} /> <span>{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</span></a>
+        {SITE.offices.map((office) => (
+          <div class="footer__loc">
+            <a href={office.directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={16} /> <span>{office.street}<br />{office.city}, {office.region} {office.postal}</span></a>
+            <a href={office.directionsUrl} target="_blank" rel="noopener" class="btn btn--light btn--sm">Get Directions</a>
+          </div>
+        ))}
         <a href={SITE.phoneHref}><Icon name="phone" size={16} /> <span>{SITE.phone}</span></a>
         <span><Icon name="clock" size={16} /> <span>Monday – Sunday<br />{SITE.hours.label}</span></span>
       </address>
-      <a href={SITE.directionsUrl} target="_blank" rel="noopener" class="btn btn--light btn--sm">Get Directions</a>
     </div>
   </div>
 
@@ -124,7 +128,8 @@ const featured = [
     background: radial-gradient(900px 380px at 85% 0%, rgba(214, 184, 120, .12), transparent 65%), linear-gradient(165deg, var(--ink-2) 0%, var(--ink) 100%);
     color: #c6d3e1; font-size: .93rem; padding-top: 4rem;
   }
-  .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 2.5rem; }
+  .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.15fr; gap: 2.5rem; }
+  .footer__grid > * { min-width: 0; }
   @media (max-width: 960px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
   .footer__brand :global(img) { width: 170px; margin-bottom: 1.25rem; }
@@ -133,9 +138,13 @@ const featured = [
   .footer__links { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
   .footer a { color: #dce6f2; text-decoration: none; }
   .footer a:hover { color: var(--gold-2); }
-  .footer__nap { font-style: normal; display: grid; gap: .8rem; margin-bottom: 1.25rem; }
+  .footer__nap { font-style: normal; display: grid; gap: .8rem; margin-bottom: 0; }
   .footer__nap strong { color: #fff; }
-  .footer__nap a, .footer__nap > span { display: flex; gap: .6rem; align-items: flex-start; }
+  .footer__loc { display: grid; gap: .55rem; justify-items: start; min-width: 0; }
+  .footer__loc > a:not(.btn) { display: flex; gap: .6rem; align-items: flex-start; min-width: 0; }
+  .footer__loc > a:not(.btn) span { min-width: 0; }
+  .footer__loc .btn { margin-left: 1.6rem; max-width: 100%; white-space: nowrap; }
+  .footer__nap > a, .footer__nap > span { display: flex; gap: .6rem; align-items: flex-start; min-width: 0; }
   .footer__nap :global(svg) { color: var(--gold-2); margin-top: .25rem; flex: none; }
   .social { display: flex; gap: .5rem; }
   .social a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); transition: border-color .2s, background .2s; }
