@@ -7,8 +7,9 @@ export const SITE = {
   phone: '(949) 741-0512',
   phoneHref: 'tel:+19497410512',
   phoneE164: '+1-949-741-0512',
-  // Set this to the inbox that should receive appointment requests (FormSubmit.co)
-  formEmail: '',
+  // Inbox that receives all website form submissions (FormSubmit.co) and is the public contact email.
+  email: 'orangecountyhousecalls@gmail.com',
+  formEmail: 'orangecountyhousecalls@gmail.com',
   address: {
     street: '15 Mareblu Ste 230A',
     city: 'Aliso Viejo',

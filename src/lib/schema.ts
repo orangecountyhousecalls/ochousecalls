@@ -28,6 +28,7 @@ export const baseGraph = (websiteDescription: string = SITE.tagline) => [
     logo: `${SITE.url}/images/logo.png`,
     image: [`${SITE.url}/images/og-image.jpg`, `${SITE.url}/images/dr-sina-khaneki.jpg`],
     telephone: SITE.phoneE164,
+    email: SITE.email,
     priceRange: '$$$',
     paymentAccepted: 'Cash, Check',
     currenciesAccepted: 'USD',
