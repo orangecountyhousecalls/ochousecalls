@@ -46,9 +46,11 @@ const { related = [], toc = [] } = Astro.props;
   )}
 
   <div class="side__card">
-    <h2 class="side__h">Visit our office</h2>
+    <h2 class="side__h">Visit our offices</h2>
     <p class="side__addr"><Icon name="pin" size={16} /> {SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>
     <a href={SITE.directionsUrl} target="_blank" rel="noopener" class="side__dir">Get directions <Icon name="arrow" size={14} /></a>
+    <p class="side__addr"><Icon name="pin" size={16} /> {SITE.address2.street}<br />{SITE.address2.city}, {SITE.address2.region} {SITE.address2.postal}</p>
+    <a href={SITE.directionsUrl2} target="_blank" rel="noopener" class="side__dir">Get directions <Icon name="arrow" size={14} /></a>
   </div>
 </aside>
 

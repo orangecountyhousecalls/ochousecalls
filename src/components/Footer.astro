@@ -66,10 +66,11 @@ const featured = [
     </div>
 
     <div>
-      <h3 class="footer__h">Office</h3>
+      <h3 class="footer__h">Offices</h3>
       <address class="footer__nap">
         <strong>{SITE.name}</strong>
         <a href={SITE.directionsUrl} target="_blank" rel="noopener"><Icon name="pin" size={16} /> <span>{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</span></a>
+        <a href={SITE.directionsUrl2} target="_blank" rel="noopener"><Icon name="pin" size={16} /> <span>{SITE.address2.street}<br />{SITE.address2.city}, {SITE.address2.region} {SITE.address2.postal}</span></a>
         <a href={SITE.phoneHref}><Icon name="phone" size={16} /> <span>{SITE.phone}</span></a>
         <span><Icon name="clock" size={16} /> <span>Monday – Sunday<br />{SITE.hours.label}</span></span>
       </address>

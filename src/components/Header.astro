@@ -15,8 +15,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <Icon name="home" size={15} /> House Calls in {cityName}, CA — We Come to Your Door
       </span>
     ) : (
-      <a href={SITE.directionsUrl} target="_blank" rel="noopener" class="topbar__item">
-        <Icon name="pin" size={15} /> {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postal}
+      <a href="/contact-us/" class="topbar__item">
+        <Icon name="pin" size={15} /> Offices in {SITE.address.city} &amp; {SITE.address2.city}
       </a>
     )}
     <span class="topbar__item hide-sm"><Icon name="clock" size={15} /> Open 7 days · {SITE.hours.label}</span>

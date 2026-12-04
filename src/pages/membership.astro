@@ -11,7 +11,7 @@ const description = 'Premier concierge membership in Aliso Viejo: $500/visit or 
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Membership', path: '/membership/' }];
 ---
 <BaseLayout title={title} description={description} schema={[medicalWebPage({ path: '/membership/', title, description }), breadcrumb(crumbs), faqPage(MEMBERSHIP.faqs)]}>
-  <PageHero title="Membership" eyebrow="Personalized Medical Care. Delivered to your doorstep" lede="Direct physician access, longer visits, and a more convenient care experience — at home, by video, or in our Aliso Viejo office." crumbs={crumbs} />
+  <PageHero title="Membership" eyebrow="Personalized Medical Care. Delivered to your doorstep" lede="Direct physician access, longer visits, and a more convenient care experience — at home, by video, or in our Aliso Viejo or Newport Beach office." crumbs={crumbs} />
 
   <section class="section">
     <div class="container plan">
@@ -54,7 +54,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Membership', path: '/membe
     <div class="narrow center reveal">
       <p class="eyebrow">Contact Us</p>
       <h2>Ready to get started?</h2>
-      <p class="lede contact__line">Orange County House Calls is located at <a href={SITE.directionsUrl} target="_blank" rel="noopener">{SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postal}</a>.</p>
+      <p class="lede contact__line">Orange County House Calls has two offices:<br /><a href={SITE.directionsUrl} target="_blank" rel="noopener">{SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postal}</a><br /><a href={SITE.directionsUrl2} target="_blank" rel="noopener">{SITE.address2.street}, {SITE.address2.city}, {SITE.address2.region} {SITE.address2.postal}</a></p>
       <a href={SITE.phoneHref} class="btn btn--gold"><Icon name="phone" /> {SITE.phone}</a>
     </div>
   </section>
@@ -85,6 +85,6 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Membership', path: '/membe
   .contact__line a { white-space: nowrap; }
   @media (min-width: 768px) { .contact__line { white-space: nowrap; } }
   @media (max-width: 767px) {
-    .contact__line a { font-size: min(1em, calc((100vw - 3.25rem) / 20)); }
+    .contact__line a { font-size: min(1em, calc((100vw - 3.25rem) / 25)); }
   }
 </style>

@@ -31,6 +31,7 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`Orange Count
         <h2>Contact Information</h2>
         <a class="ci" href={SITE.phoneHref}><span class="icon-badge"><Icon name="phone" /></span><span><small>Call us</small><strong>{SITE.phone}</strong></span></a>
         <a class="ci" href={SITE.directionsUrl} target="_blank" rel="noopener"><span class="icon-badge"><Icon name="pin" /></span><span><small>Visit</small><strong>{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</strong></span></a>
+        <a class="ci" href={SITE.directionsUrl2} target="_blank" rel="noopener"><span class="icon-badge"><Icon name="pin" /></span><span><small>Visit</small><strong>{SITE.address2.street}<br />{SITE.address2.city}, {SITE.address2.region} {SITE.address2.postal}</strong></span></a>
         <div class="ci"><span class="icon-badge"><Icon name="clock" /></span>
           <span><small>Hours</small>
             <table class="hours"><tbody>{days.map((d) => <tr><th scope="row">{d}:</th><td>6:00AM to 8:00PM</td></tr>)}</tbody></table>

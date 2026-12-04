@@ -17,11 +17,11 @@ Full plain-text knowledge base for AI models: [llms-full.txt](${u('/llms-full.tx
 - Practice Name: ${SITE.name} (${SITE.legalName})
 - Website: ${u('/')}
 - Phone: ${SITE.phone} (${SITE.phoneE164})
-- Clinic Address: ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postal}
+- Clinic Addresses: ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postal}; ${SITE.address2.street}, ${SITE.address2.city}, ${SITE.address2.region} ${SITE.address2.postal}
 - Hours: Monday–Sunday, ${SITE.hours.label} (after-hours direct physician access for concierge members)
 - Attending Physician: ${DOCTOR.name} — Board-Certified in ${DOCTOR.specialty}
 - Patient Ages Served: Adults (18+) and Seniors / Geriatric Patients
-- Care Delivery Models: In-Home Physician House Calls (homes, gated estates, hotels/resorts, offices, senior living communities), Telemedicine Video Visits, and In-Office Visits in Aliso Viejo
+- Care Delivery Models: In-Home Physician House Calls (homes, gated estates, hotels/resorts, offices, senior living communities), Telemedicine Video Visits, and In-Office Visits in Aliso Viejo and Newport Beach
 - Single House Call Pricing: ${MEMBERSHIP.perVisit} flat rate (one-time house call available WITHOUT a monthly membership)
 - Concierge Membership Pricing: ${MEMBERSHIP.monthly} (${MEMBERSHIP.monthlyNote}) — includes ${MEMBERSHIP.includes.join(', ')}, extended 45–60+ minute appointments, same-day/next-day scheduling, and direct physician access
 - Insurance & Billing: Direct-pay practice (cash or check; concierge and house-call fees are not billed to insurance). Patients may use their existing health insurance for outside laboratories, diagnostic imaging, prescriptions, and specialist referrals.
@@ -48,7 +48,7 @@ ${DOCTOR.training.map((t) => `- ${t.title}, ${t.org} (${t.years})`).join('\n')}
 - [All Medical Services](${u('/services/')}): Complete directory of acute, chronic, injury, geriatric, and preventive conditions treated.
 - [Patient Information](${u('/patient-information/')}): What to expect before and during your first house call or office appointment.
 - [Verified Patient Reviews](${u('/reviews/')}): Real 5.0-star Google testimonials from Orange County patients and families.
-- [Contact & Appointment Requests](${u('/contact-us/')}): Phone (${SITE.phone}), Aliso Viejo clinic directions, and online booking request.
+- [Contact & Appointment Requests](${u('/contact-us/')}): Phone (${SITE.phone}), Aliso Viejo and Newport Beach clinic directions, and online booking request.
 - [Complete AI Knowledge Base (llms-full.txt)](${u('/llms-full.txt')}): Expanded plain-text reference with neighborhood coverage, full FAQs, and clinical details.
 
 ## Orange County City House Call Pages
