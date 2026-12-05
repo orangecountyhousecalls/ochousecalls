@@ -39,7 +39,7 @@ export const baseGraph = (websiteDescription: string = SITE.tagline) => [
     telephone: SITE.phoneE164,
     email: SITE.email,
     priceRange: '$$$',
-    paymentAccepted: 'Cash, Check',
+    paymentAccepted: 'Cash, Check, Credit Card',
     currenciesAccepted: 'USD',
     address,
     geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
