@@ -30,7 +30,7 @@ export const SITE = {
   gtm: 'GTM-N7FG9CGL',
   mapsUrl: 'https://maps.app.goo.gl/2jhihvPmQJtZbQAq9',
   directionsUrl: 'https://maps.app.goo.gl/t4RoS2g1qwCvFcqr8',
-  reviewUrl: 'https://www.google.com/search?q=15+Mareblu+%23230a,+Aliso+Viejo,+CA+92656&ludocid=#lrd=0x0:0x79aa08af36fd8e1f,1',
+  reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJt1QrGwXv3IARI8j8yiNeEQ4',
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61569669203195',
     instagram: 'https://www.instagram.com/orangecountyhousecalls/',
