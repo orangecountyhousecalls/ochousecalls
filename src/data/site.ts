@@ -64,7 +64,6 @@ export const DOCTOR = {
   memberships: [
     'American College of Physicians (ACP)',
     'Obesity Medicine Association (OMA)',
-    'American Academy of Aesthetic Medicine (AAAM)',
   ],
   publications: [
     { title: 'Initial noninvasive oxygenation strategies in subjects with de novo acute hypoxemic respiratory failure', authors: 'A. Chahine, L. Rashdan, H. Dhillon, S. Khaneki, et al.', journal: 'Respiratory Care, 2019' },
@@ -84,7 +83,7 @@ export const DOCTOR = {
   ],
   awards: [
     { title: 'Ambulatory Clinic Chief Resident', detail: 'Hurley Medical Center Internal Medicine Residency Program (July 2020)' },
-    { title: 'Second Best-Case Presentation', detail: 'International Congress of Young Medical Scientists (2013)' },
+    { title: 'Best Case Presentation', detail: 'International Congress of Young Medical Scientists (2013)' },
     { title: 'Selma Andrews Scholarship', detail: 'School of Public Health, Loma Linda University (June 2015)' },
     { title: 'Featured Cover Article: Comparison of accuracy of prediction of postoperative mortality and morbidity between a new, parsimonious risk calculator (SURPAS) and the ACS Surgical Risk Calculator', detail: 'Journal of Surgical Research, Volume 213 (June 2017)' },
   ],
