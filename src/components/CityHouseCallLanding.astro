@@ -294,6 +294,7 @@ const otherCities = CITIES.filter((c) => c.slug !== city.slug);
           <button type="submit" class="btn btn--gold btn--block btn--lg">
             Request {name} House Call <Icon name="arrow" />
           </button>
+          <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
 
           <p class="hc-card__note">
             Open Mon–Sun, {SITE.hours.label}. For life-threatening emergencies, call 911.
@@ -597,19 +598,20 @@ const otherCities = CITIES.filter((c) => c.slug !== city.slug);
 </BaseLayout>
 
 <script>
+  import { wireAjaxForm } from '../lib/submit-form';
   const cityForm = document.getElementById('city-lead-form') as HTMLFormElement | null;
-  cityForm?.addEventListener('submit', (e) => {
-    if (cityForm.dataset.hasEndpoint !== 'true') {
-      e.preventDefault();
-      const cityName = cityForm.dataset.city || 'Orange County';
-      if (confirm(`Online requests are being set up. Would you like to call us now at (949) 741-0512 for immediate ${cityName} house call scheduling?`)) {
-        window.location.href = 'tel:+19497410512';
-      }
-    }
+  const cityName = cityForm?.dataset.city || 'Orange County';
+  wireAjaxForm(cityForm, {
+    event: 'city_house_call_request',
+    fallbackMsg: `Online requests are being set up. Would you like to call us now at (949) 741-0512 for immediate ${cityName} house call scheduling?`,
   });
 </script>
 
 <style>
+  .form-status { margin-top: .9rem; padding: .85rem 1rem; border-radius: var(--radius); font-size: .95rem; line-height: 1.45; }
+  .form-status[data-kind='ok'] { background: #e8f4ee; color: #1e6b45; }
+  .form-status[data-kind='err'] { background: #fdecec; color: #8a1f1f; }
+  .form-status a { font-weight: 700; text-decoration: underline; color: inherit; }
   /* Hero */
   .hc-hero {
     position: relative;
