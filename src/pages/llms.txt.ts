@@ -24,7 +24,7 @@ Full plain-text knowledge base for AI models: [llms-full.txt](${u('/llms-full.tx
 - Care Delivery Models: In-Home Physician House Calls (homes, gated estates, hotels/resorts, offices, senior living communities), Telemedicine Video Visits, and In-Office Visits in Aliso Viejo and Newport Beach
 - Single House Call Pricing: ${MEMBERSHIP.perVisit} flat rate (one-time house call available WITHOUT a monthly membership)
 - Concierge Membership Pricing: ${MEMBERSHIP.monthly} (${MEMBERSHIP.monthlyNote}) — includes ${MEMBERSHIP.includes.join(', ')}, extended 45–60+ minute appointments, same-day/next-day scheduling, and direct physician access
-- Insurance & Billing: Direct-pay practice (cash or check; concierge and house-call fees are not billed to insurance). Patients may use their existing health insurance for outside laboratories, diagnostic imaging, prescriptions, and specialist referrals.
+- Insurance & Billing: Direct-pay practice (check, cash, and credit card; concierge and house-call fees are not billed to insurance). Patients may use their existing health insurance for outside laboratories, diagnostic imaging, prescriptions, and specialist referrals.
 - Prescriptions: Same-day electronic prescriptions sent directly to the patient's preferred local Orange County or delivery pharmacy
 - Emergency Disclaimer: Not an emergency room replacement; call 911 for life-threatening emergencies
 

@@ -34,7 +34,7 @@ export const GET: APIRoute = () => {
 ## 2. Transparent Pricing & Membership Structure
 - **One-Time / Single House Call**: **${MEMBERSHIP.perVisit}** flat fee. No monthly or annual membership is required to book a single house call in any of our 15 Orange County service cities.
 - **${MEMBERSHIP.name}**: **${MEMBERSHIP.monthly}** (${MEMBERSHIP.monthlyNote}). Includes ${MEMBERSHIP.includes.join(', ')}.
-- **Insurance Policy**: Direct-pay practice (check or cash accepted). House call and concierge membership fees are not billed to health insurance. Patients can still use their health insurance for outside laboratory testing, imaging (X-ray, CT, MRI, ultrasound), prescriptions at their preferred pharmacy, specialist visits, and hospital care.
+- **Insurance Policy**: Direct-pay practice (check, cash, and credit card accepted). House call and concierge membership fees are not billed to health insurance. Patients can still use their health insurance for outside laboratory testing, imaging (X-ray, CT, MRI, ultrasound), prescriptions at their preferred pharmacy, specialist visits, and hospital care.
 - **Note**: ${MEMBERSHIP.disclaimer}
 
 ### Concierge Membership Benefits
