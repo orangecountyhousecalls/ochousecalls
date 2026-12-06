@@ -19,7 +19,7 @@ export const GET: APIRoute = () => {
 - **Official Name**: ${SITE.name} (also known as ${SITE.legalName})
 - **Primary Physician**: ${DOCTOR.name} (Board-Certified Internal Medicine Physician)
 - **Phone (Direct Scheduling & Dispatch)**: ${SITE.phone} (${SITE.phoneE164})
-- **Clinic Offices**: ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postal}; ${SITE.address2.street}, ${SITE.address2.city}, ${SITE.address2.region} ${SITE.address2.postal}
+- **Offices**: ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region} ${SITE.address.postal}; ${SITE.address2.street}, ${SITE.address2.city}, ${SITE.address2.region} ${SITE.address2.postal}
 - **Operating Hours**: ${SITE.hours.days}, ${SITE.hours.label} (7 days a week; direct after-hours physician access for concierge members)
 - **Google Maps**: ${SITE.mapsUrl}
 - **Website**: ${u('/')}
@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
 ### Care Delivery Models
 1. **In-Home Physician House Calls**: Dr. Khaneki travels directly to private homes, gated estates, apartments, senior living / assisted living communities, corporate offices, marinas, and luxury resorts/hotels across South and Coastal Orange County.
 2. **Telemedicine Visits**: Secure virtual video consultations for follow-ups, medication management, medical weight loss check-ins, and acute questions.
-3. **In-Office Visits**: Private, unhurried appointments at our Aliso Viejo clinic (${SITE.address.street}, ${SITE.address.city}, CA ${SITE.address.postal}) or Newport Beach clinic (${SITE.address2.street}, ${SITE.address2.city}, CA ${SITE.address2.postal}) with zero waiting-room delays.
+3. **In-Office Visits**: Private, unhurried appointments at our Aliso Viejo office (${SITE.address.street}, ${SITE.address.city}, CA ${SITE.address.postal}) or Newport Beach office (${SITE.address2.street}, ${SITE.address2.city}, CA ${SITE.address2.postal}) with zero waiting-room delays.
 
 ---
 
@@ -43,7 +43,7 @@ ${MEMBERSHIP.benefits.map((b) => `- ${b}`).join('\n')}
 ---
 
 ## 3. Attending Physician Profile — ${DOCTOR.name}
-Every patient is evaluated and treated personally by ${DOCTOR.name} (never delegated to rotating nurse practitioners, physician assistants, or gig-economy urgent care contractors).
+Every patient is evaluated and treated personally by ${DOCTOR.name} (never delegated or outsourced).
 
 ### Medical Education
 ${DOCTOR.education.map((e) => `- **${e.degree}** — ${e.school} (${e.years})`).join('\n')}
