@@ -103,6 +103,7 @@ export const NAV = [
       { label: 'View all Services', href: '/services/' },
       { label: 'Concierge Medicine', href: s('concierge-medicine') },
       { label: 'Weight Loss Treatment', href: s('weight-loss-treatment') },
+      { label: 'Personal Injury & Auto Accident Care', href: s('personal-injury-auto-accident-care') },
       { label: 'Allergy Treatment', href: s('allergy-treatment') },
       { label: 'Asthma Treatment', href: s('asthma-treatment') },
       { label: 'Cold and Flu Treatment', href: s('common-cold-and-flu-treatment') },
@@ -140,7 +141,7 @@ export const SERVICE_GROUPS = [
   {
     title: 'Featured Services',
     href: '/services/',
-    items: ['concierge-medicine', 'telemedicine', 'weight-loss-treatment', 'primary-care', 'geriatric-medicine', 'obesity'],
+    items: ['concierge-medicine', 'telemedicine', 'weight-loss-treatment', 'personal-injury-auto-accident-care', 'primary-care', 'geriatric-medicine', 'obesity'],
   },
   {
     title: 'Common Visits',

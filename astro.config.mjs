@@ -13,7 +13,6 @@ export default defineConfig({
     '/blog/staff/dr-sina-khaneki/': '/about/',
     '/10264-2/': '/',
     // Removed as not relevant to concierge primary care (Dec 2026)
-    '/aliso-viejo-ca/personal-injury-auto-accident-care/': '/aliso-viejo-ca/auto-accident-injury-treatment/',
     '/aliso-viejo-ca/medical-clinic-near-me/': '/aliso-viejo-ca/primary-care/',
     '/blog/a-nurse-practitioner-as-a-primary-care-provider-cip7000/': '/blog/',
     '/blog/primary-care-health-services-from-a-nurse-practitioner-cip7000/': '/blog/',
