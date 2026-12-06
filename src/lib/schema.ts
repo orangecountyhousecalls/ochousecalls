@@ -59,7 +59,6 @@ export const baseGraph = (websiteDescription: string = SITE.tagline) => [
       { '@type': 'MedicalProcedure', name: 'Concierge Medicine' },
       { '@type': 'MedicalProcedure', name: 'Telemedicine' },
       { '@type': 'MedicalProcedure', name: 'Medical Weight Loss' },
-      { '@type': 'MedicalProcedure', name: 'Personal Injury & Auto Accident Care' },
     ],
     location: [
       { '@type': 'Place', name: `${SITE.name} — Aliso Viejo`, address, geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng }, hasMap: SITE.mapsUrl },
