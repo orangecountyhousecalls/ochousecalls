@@ -1,6 +1,6 @@
 // Writes public/_redirects (Cloudflare static-assets redirects) from redirects.mjs.
 // Both the trailing-slash and the no-slash form of each source are emitted, because
-// the slash form was returning 404 in production while the no-slash form redirected.
+// wrangler/the Cloudflare adapter only emitted the no-slash form, so slash URLs 404'd.
 import { writeFileSync } from 'node:fs';
 import { REDIRECTS } from '../redirects.mjs';
 
