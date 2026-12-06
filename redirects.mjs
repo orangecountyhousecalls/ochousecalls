@@ -1,7 +1,8 @@
 // Single source of truth for redirects (slash form).
-// astro.config.mjs uses it for Astro's static redirect pages, and
-// scripts/generate-redirects.mjs turns it into public/_redirects with BOTH
-// the trailing-slash and no-slash form of every source so neither 404s.
+// scripts/generate-redirects.mjs writes public/_redirects with BOTH the
+// trailing-slash and the no-slash form of every source. Do not also set
+// these on astro.config `redirects`: wrangler deploy injects @astrojs/cloudflare
+// and the adapter would emit a second copy, which Cloudflare rejects (100324).
 export const REDIRECTS = {
   // Legacy WordPress URLs preserved for SEO equity
   '/blog/staff/dr-sina-khaneki/': '/about/',
