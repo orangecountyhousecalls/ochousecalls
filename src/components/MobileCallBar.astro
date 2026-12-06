@@ -1,14 +1,14 @@
 ---
 import Icon from './Icon.astro';
 import { SITE } from '../data/site';
-interface Props { isHouseCallLanding?: boolean }
-const { isHouseCallLanding = false } = Astro.props;
+interface Props { isHouseCallLanding?: boolean; directionsUrl?: string }
+const { isHouseCallLanding = false, directionsUrl = SITE.directionsUrl } = Astro.props;
 ---
 <div class={`callbar ${isHouseCallLanding ? 'callbar--hc' : ''}`} role="region" aria-label="Quick contact">
   <a href={SITE.phoneHref} class="callbar__btn callbar__btn--call"><Icon name="phone" size={18} /> Call {isHouseCallLanding ? SITE.phone : 'Now'}</a>
   <button type="button" class="callbar__btn" data-open-appt><Icon name="calendar" size={18} /> {isHouseCallLanding ? 'Book House Call' : 'Book'}</button>
   {!isHouseCallLanding && (
-    <a href={SITE.directionsUrl} target="_blank" rel="noopener" class="callbar__btn"><Icon name="pin" size={18} /> Directions</a>
+    <a href={directionsUrl} target="_blank" rel="noopener" class="callbar__btn"><Icon name="pin" size={18} /> Directions</a>
   )}
 </div>
 <style>
