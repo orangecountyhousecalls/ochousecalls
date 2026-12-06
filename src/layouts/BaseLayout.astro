@@ -26,8 +26,8 @@ const geoLng = cityContext?.lng ?? SITE.geo.lng;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
 const isHome = Astro.url.pathname === '/';
-// Home page only: the paired service phrases are reversed. Other pages keep the original order.
-const servicePhrase = isHome ? 'House Call Doctor & Concierge Medicine' : 'Concierge Medicine & House Call Doctor';
+// Home page only: lead with concierge doctor to match the homepage title. Other pages keep the original order.
+const servicePhrase = isHome ? 'Concierge Doctor & House Calls' : 'Concierge Medicine & House Call Doctor';
 const ogAlt = `${SITE.name} — ${servicePhrase} in ${placeName}, CA (${SITE.phone})`;
 const jsonLd = graph(schema, isHome ? `${servicePhrase} in Orange County` : undefined);
 ---
