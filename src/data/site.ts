@@ -145,7 +145,7 @@ export const SERVICE_GROUPS = [
   },
   {
     title: 'Common Visits',
-    href: s('common-visits'),
+    href: s('sick-visits'),
     items: ['allergy-treatment', 'asthma-treatment', 'cholesterol-treatment', 'common-cold-and-flu-treatment', 'ear-nose-and-throat-services', 'fever-treatment', 'flu-shot', 'food-poisoning-treatment', 'physical-exams', 'respiratory-illness-treatment', 'sexually-transmitted-diseases-treatment', 'sinus-infection-treatment', 'strep-throat-treatment'],
   },
   {
@@ -156,7 +156,7 @@ export const SERVICE_GROUPS = [
   {
     title: 'Injuries',
     href: s('cut-and-bruise-treatment'),
-    items: ['auto-accident-injury-treatment', 'cut-and-bruise-treatment', 'eye-injury-treatment', 'head-injuries-and-concussion-treatment', 'insect-bites-and-sting-treatment', 'neck-and-back-pain-treatment', 'rashes-and-burns', 'sprains-and-strains', 'ingrown-nails', 'ingrown-toenail'],
+    items: ['auto-accident-injury-treatment', 'cut-and-bruise-treatment', 'eye-injury-treatment', 'head-injuries-and-concussion-treatment', 'insect-bites-and-sting-treatment', 'neck-and-back-pain-treatment', 'rashes-and-burns', 'sprains-and-strains', 'ingrown-toenail'],
   },
   {
     title: 'Wellness',

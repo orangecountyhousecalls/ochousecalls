@@ -29,7 +29,7 @@ export const CITIES: CityHouseCallData[] = [
     shortSlug: 'aliso-viejo',
     path: '/aliso-viejo-ca/',
     regionLabel: 'Our Home Base in South Orange County',
-    driveNote: 'Minutes away from our Mareblu clinic in the heart of Aliso Viejo',
+    driveNote: 'Minutes away from our Mareblu office in the heart of Aliso Viejo',
     heroPill: 'Headquartered Right Here in Aliso Viejo · Same-Day Visits',
     heroLede:
       'Skip the urgent care wait. Headquartered right on Mareblu in Aliso Viejo, board-certified Internal Medicine physician Dr. Sina Khaneki, MD, MPH comes straight to your Aliso Viejo home, townhome, office, or senior living community — 7 days a week.',
@@ -151,7 +151,7 @@ export const CITIES: CityHouseCallData[] = [
     localIntro:
       'Whether you live near Lake Mission Viejo, in the 55+ community of Casta del Sol, or up in Painted Trails, our house call practice spares you and your family the stress of traveling across town when illness or mobility challenges strike.',
     urgentCarePainPoint:
-      'Walk-in clinics near Crown Valley Parkway and Medical Center Road are routinely packed with coughs, fevers, and 60–90 minute waits before seeing a mid-level provider for five minutes.',
+      'Walk-in clinics near Crown Valley Parkway and Medical Center Road are routinely packed with coughs, fevers, and 60–90 minute waits before a five-minute visit.',
     urgentCareRoad: 'Alicia Pkwy, Oso Pkwy, or I-5',
     pharmacyNote:
       'Mission Viejo pharmacies along Crown Valley Parkway, Marguerite Parkway, Oso Parkway, CVS, Target, or Walgreens',

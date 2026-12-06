@@ -9,7 +9,7 @@ import { breadcrumb, medicalWebPage } from '../lib/schema';
 const page = pages['/services/'];
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }];
 // Keep the original long-form descriptive copy (everything after the link lists)
-const idx = page.html.indexOf('<h4>Orange County House Calls Urgent Care Services Offered');
+const idx = page.html.indexOf('<h4>Orange County House Calls Primary Care Services Offered');
 const body = (idx >= 0 ? page.html.slice(idx) : '').replace(/<h4>/g, '<h2>').replace(/<\/h4>/g, '</h2>');
 const icons = ['stethoscope', 'activity', 'heart', 'bandage', 'leaf', 'book'];
 const groups = SERVICE_GROUPS.map((g) => ({
