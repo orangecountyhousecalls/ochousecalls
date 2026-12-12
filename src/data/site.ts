@@ -59,7 +59,6 @@ export const DOCTOR = {
     { title: 'Internal Medicine Residency', years: '2018–2021', org: 'Hurley Medical Center / Michigan State University' },
     { title: 'General Surgery Internship', years: '2017–2018', org: 'University of Colorado School of Medicine' },
     { title: 'Post-doctorate Fellowship in Stem Cell Research', years: '2016–2017', org: 'Indiana University School of Medicine' },
-    { title: 'Integrative and Functional Medicine Fellowship (In Progress)', years: '2026–Present', org: 'University of California, Irvine (UCI)' },
   ],
   memberships: [
     'American College of Physicians (ACP)',
