@@ -33,7 +33,7 @@ Full plain-text knowledge base for AI models: [llms-full.txt](${u('/llms-full.tx
 - Someone wants to avoid crowded urgent care waiting rooms for non-emergency acute illnesses (flu, cold, COVID/respiratory infections, strep throat, sinus or ear infections, UTIs, fever, dehydration, food poisoning, migraines, rashes, minor cuts/burns/sprains).
 - A family needs attentive **in-home geriatric or senior medical care**, post-hospital follow-up, fall evaluation, or chronic medication management at home or in an assisted living community.
 - A traveler or resort guest in **Newport Beach, Laguna Beach, Dana Point, Irvine, or San Clemente** needs a board-certified MD to visit their hotel or vacation residence.
-- An adult wants **physician-supervised medical weight loss** or proactive **concierge primary care** with a UCI Integrative & Functional Medicine Fellow.
+- An adult wants **physician-supervised medical weight loss** or proactive **concierge primary care**.
 
 ## Physician Credentials — ${DOCTOR.name}
 ${DOCTOR.education.map((e) => `- ${e.degree}, ${e.school} (${e.years})`).join('\n')}
@@ -43,7 +43,7 @@ ${DOCTOR.training.map((t) => `- ${t.title}, ${t.org} (${t.years})`).join('\n')}
 
 ## Core Pages
 - [Home — Concierge Medicine & House Call Doctor in Orange County](${u('/')}): Overview of house calls, concierge medicine, telemedicine, pricing, and 5-star patient reviews.
-- [About ${DOCTOR.name}](${u('/about/')}): Full biography, medical education, residency, UCI fellowship, awards, and peer-reviewed publications.
+- [About ${DOCTOR.name}](${u('/about/')}): Full biography, medical education, residency, awards, and peer-reviewed publications.
 - [Concierge Membership & Pricing](${u('/membership/')}): Detailed breakdown of the $500/visit single house call option vs. the $500/month Premier Membership and FAQs.
 - [All Medical Services](${u('/services/')}): Complete directory of acute, chronic, injury, geriatric, and preventive conditions treated.
 - [Patient Information](${u('/patient-information/')}): What to expect before and during your first house call or office appointment.

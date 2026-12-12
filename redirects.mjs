@@ -45,6 +45,8 @@ export const REDIRECTS = {
   '/blog/what-to-expect-during-your-first-primary-care-visit/': '/blog/what-to-expect-during-a-primary-care-visit/',
   '/aliso-viejo-ca/common-visits/': '/aliso-viejo-ca/sick-visits/',
   '/aliso-viejo-ca/ingrown-nails/': '/aliso-viejo-ca/ingrown-toenail/',
+  // Removed: functional medicine content
+  '/blog/what-to-know-about-functional-medicine/': '/blog/',
   // Retitled posts (new slugs)
   '/blog/a-family-doctor-lists-common-minor-acute-injuries-cip7000/': '/blog/primary-care-physician-lists-common-minor-acute-injuries/',
   '/blog/family-doctor-treatment-for-a-fracture-cip7000/': '/blog/primary-care-physician-treatment-for-a-fracture/',
