@@ -3,7 +3,7 @@ import CityHouseCallLanding from '../../components/CityHouseCallLanding.astro';
 import { CITIES, type CityHouseCallData } from '../../data/cities';
 
 export function getStaticPaths() {
-  return CITIES.filter((c) => c.slug !== 'aliso-viejo-ca').map((city) => ({
+  return CITIES.filter((c) => c.slug !== 'aliso-viejo-ca' && c.slug !== 'newport-beach-ca').map((city) => ({
     params: { city: city.slug },
     props: { city },
   }));

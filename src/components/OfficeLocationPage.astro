@@ -1,0 +1,401 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import FAQList from './FAQList.astro';
+import { Image } from 'astro:assets';
+import hero from '../assets/s1-new-2.jpg';
+import doc from '../assets/dr-khaneki-2607.jpg';
+import { SITE } from '../data/site';
+import type { OfficeData } from '../data/offices';
+import { breadcrumb, faqPage, medicalWebPage, officeSchema } from '../lib/schema';
+
+interface Props {
+  office: OfficeData;
+}
+
+const { office } = Astro.props;
+const { path, city, address } = office;
+const other = office.otherOffice;
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: office.breadcrumbName, path },
+];
+
+const fullAddress = `${address.street}, ${address.city}, ${address.region} ${address.postal}`;
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${SITE.name}, ${fullAddress}`)}&output=embed`;
+
+const officeNode = officeSchema({
+  path,
+  name: office.officeName,
+  description: office.description,
+  address,
+  geo: office.geo,
+  directionsUrl: office.directionsUrl,
+  areas: office.schemaAreas,
+});
+
+const pageNode = {
+  ...medicalWebPage({ path, title: office.title, description: office.description }),
+  mainEntity: { '@id': `${SITE.url}${path}#office` },
+};
+
+const houseCallService = {
+  '@type': 'Service',
+  '@id': `${SITE.url}${path}#house-calls`,
+  name: `Physician House Calls in ${city}, CA`,
+  serviceType: 'In-Home Medical Care / Physician House Calls',
+  provider: { '@id': `${SITE.url}${path}#office` },
+  performer: { '@id': `${SITE.url}/#physician` },
+  areaServed: office.schemaAreas.map((a) => ({ '@type': 'City', name: `${a}, CA` })),
+  audience: { '@type': 'PeopleAudience', suggestedMinAge: 18 },
+  offers: {
+    '@type': 'Offer',
+    price: '500',
+    priceCurrency: 'USD',
+    description: 'Single house call visit ($500/visit) or Premier Membership ($500/month with a 1-year membership).',
+  },
+};
+
+---
+
+<BaseLayout
+  title={office.title}
+  description={office.description}
+  office={{ name: city, lat: office.geo.lat, lng: office.geo.lng, directionsUrl: office.directionsUrl }}
+  schema={[pageNode, officeNode, houseCallService, breadcrumb(crumbs), faqPage(office.faqs)]}
+>
+  <!-- HERO -->
+  <section class="of-hero" aria-labelledby="of-h1">
+    <Image
+      src={hero}
+      alt={`Dr. Sina Khaneki, MD, MPH, physician at the ${city} office`}
+      class="of-hero__bg"
+      widths={[640, 1024, 1440, 1835]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="of-hero__overlay"></div>
+    <div class="container of-hero__grid">
+      <div class="of-hero__copy">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs of-crumbs">
+            {crumbs.map((c, i) => (
+              <li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+        <div class="of-pill"><span class="of-pill__dot" aria-hidden="true"></span><span>{office.pill}</span></div>
+        <h1 id="of-h1">{office.h1} <span class="gold-text">{office.h1Accent}</span></h1>
+        <p class="of-hero__lede">{office.lede}</p>
+        <div class="of-hero__ctas">
+          <a href={SITE.phoneHref} class="btn btn--gold btn--lg"><Icon name="phone" /> Call {SITE.phone}</a>
+          <button type="button" class="btn btn--light btn--lg" data-open-appt><Icon name="calendar" /> Request a Visit</button>
+        </div>
+        <ul class="of-hero__trust">
+          <li><Icon name="check" size={16} /> Office visits and house calls with the same physician</li>
+          <li><Icon name="check" size={16} /> Open 7 days a week, {SITE.hours.label}</li>
+          <li><Icon name="check" size={16} /> Same-day and next-day appointments whenever possible</li>
+        </ul>
+      </div>
+
+      <aside class="of-card" aria-label={`${city} office details`}>
+        <p class="of-card__badge">Our {city} Office</p>
+        <address class="of-card__addr">
+          <Icon name="pin" size={20} />
+          <span>
+            <strong>{SITE.name}</strong><br />
+            {address.street}<br />
+            {address.city}, {address.region} {address.postal}
+          </span>
+        </address>
+        <dl class="of-card__facts">
+          <div><dt><Icon name="phone" size={16} /> Phone</dt><dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd></div>
+          <div><dt><Icon name="clock" size={16} /> Hours</dt><dd>Monday – Sunday<br />{SITE.hours.label}</dd></div>
+          <div><dt><Icon name="calendar" size={16} /> Visits</dt><dd>By appointment</dd></div>
+        </dl>
+        <a href={office.directionsUrl} target="_blank" rel="noopener" class="btn btn--gold btn--block"><Icon name="pin" /> Get Directions</a>
+        <p class="of-card__note">For life-threatening emergencies, call 911.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- OFFICE INTRO + HOUSE CALL VS OFFICE -->
+  <section class="section" aria-labelledby="of-ways">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">{city} Office &amp; House Calls</p>
+        <h2 id="of-ways">Two Ways to See Your Doctor in {city}</h2>
+        <p class="lede">{office.officeBlurb}</p>
+      </div>
+
+      <div class="of-ways grid grid-2">
+        {[office.houseCall, office.officeVisit].map((w, i) => (
+          <article class="of-way reveal" style={`transition-delay:${i * 90}ms`}>
+            <span class="icon-badge"><Icon name={i === 0 ? 'home' : 'stethoscope'} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.intro}</p>
+            <p class="of-way__label">A good fit for</p>
+            <ul class="of-ticks">
+              {w.goodFor.map((g) => <li><Icon name="check" size={16} /> {g}</li>)}
+            </ul>
+            <p class="of-way__note">{w.note}</p>
+          </article>
+        ))}
+      </div>
+
+      <ul class="of-notes reveal">
+        {office.visitNotes.map((n) => <li><Icon name="check" size={15} /> {n}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- AVAILABILITY + PRICING -->
+  <section class="section section--sand" aria-labelledby="of-avail">
+    <div class="container of-avail">
+      <div class="reveal">
+        <p class="eyebrow">Availability</p>
+        <h2 id="of-avail">Appointments 7 Days a Week</h2>
+        <p>{office.availabilityIntro} We aim to offer same-day or next-day appointments whenever the schedule allows.</p>
+        <ul class="of-ticks of-ticks--lg">
+          <li><Icon name="check" size={18} /> <span><strong>Monday – Sunday</strong>, {SITE.hours.label}</span></li>
+          <li><Icon name="check" size={18} /> <span>Same-day and next-day visits <strong>whenever possible</strong></span></li>
+          <li><Icon name="check" size={18} /> <span>Call <a href={SITE.phoneHref}>{SITE.phone}</a> or <button type="button" class="link-btn" data-open-appt>request a visit online</button></span></li>
+          <li><Icon name="check" size={18} /> <span>Tell us if you prefer the {city} office, a house call, or a video visit</span></li>
+        </ul>
+        <p class="of-small">For life-threatening emergencies, call 911 or go to the nearest emergency room.</p>
+      </div>
+
+      <div class="of-price reveal">
+        <p class="of-price__tag">Transparent Pricing</p>
+        <h3>One Visit or Premier Membership</h3>
+        <div class="of-price__amt">
+          <div><strong>$500</strong><span>per visit</span><small>No membership required</small></div>
+          <div class="of-price__or">or</div>
+          <div><strong>$500</strong><span>per month</span><small>With a 1-year membership</small></div>
+        </div>
+        <p class="of-small">Paid directly to the practice by check, cash, or credit card.</p>
+        <a href="/membership/" class="btn btn--ghost btn--sm">See membership details <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOCUS: PRIMARY CARE (AV) / CONCIERGE (NB) -->
+  <section class="section" aria-labelledby="of-focus">
+    <div class="container of-focus">
+      <div class="reveal">
+        <p class="eyebrow">{office.focus.eyebrow}</p>
+        <h2 id="of-focus">{office.focus.title}</h2>
+        <p>{office.focus.intro}</p>
+        {office.focus.extra && (
+          <>
+            <h3 class="of-h3">{office.focus.extraTitle}</h3>
+            <ul class="of-ticks">
+              {office.focus.extra.map((e) => <li><Icon name="check" size={16} /> {e}</li>)}
+            </ul>
+          </>
+        )}
+        <p class="of-links-cta">
+          <a href="/membership/" class="btn btn--gold btn--sm">Premier Membership <Icon name="arrow" /></a>
+          <a href="/services/" class="btn btn--ghost btn--sm">All services <Icon name="arrow" /></a>
+        </p>
+      </div>
+      <div class="reveal">
+        <p class="of-way__label">Care you can book with us</p>
+        <ul class="of-chips">
+          {office.focus.items.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEIGHBORHOODS + MAP -->
+  <section class="section section--sand" aria-labelledby="of-areas">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">Where We Visit</p>
+        <h2 id="of-areas">{office.hoodsTitle}</h2>
+        <p class="lede">{office.hoodsIntro}</p>
+      </div>
+
+      <div class="of-hoods grid grid-2">
+        {office.hoodGroups.map((g, i) => (
+          <div class="of-hood reveal" style={`transition-delay:${i * 70}ms`}>
+            <h3><Icon name="pin" size={16} /> {g.title}</h3>
+            <p>{g.text}</p>
+            <ul class="of-hood__list">
+              {g.items.map((n) => <li>{n}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="of-nearby reveal">
+        <strong>Also serving nearby:</strong>
+        {office.nearby.map((n) => <a href={n.path}>{n.name}</a>)}
+        <a href="/contact-us/" class="of-nearby__all">All areas we serve</a>
+      </div>
+
+      <div class="of-map-grid">
+        <div class="reveal">
+          <p class="eyebrow">Find the Office</p>
+          <h2 class="of-h2-sm">{city} Office Directions</h2>
+          <address class="of-map__addr">
+            <strong>{SITE.name}</strong><br />
+            {address.street}<br />
+            {address.city}, {address.region} {address.postal}
+          </address>
+          <p>
+            <a href={SITE.phoneHref}><Icon name="phone" size={15} /> {SITE.phone}</a>
+          </p>
+          <p>
+            <a href={office.directionsUrl} target="_blank" rel="noopener" class="btn btn--gold btn--sm"><Icon name="pin" /> Open in Google Maps</a>
+          </p>
+          <p class="of-small">Visits are by appointment. Please call or request a visit before you come.</p>
+        </div>
+        <iframe
+          class="of-map reveal"
+          title={`Map of the ${city} office at ${fullAddress}`}
+          src={mapSrc}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHYSICIAN -->
+  <section class="section" aria-labelledby="of-doc">
+    <div class="container of-doc">
+      <Image src={doc} alt="Dr. Sina Khaneki, MD, MPH" width={300} height={400} class="of-doc__img reveal" />
+      <div class="reveal">
+        <p class="eyebrow">Your Physician</p>
+        <h2 id="of-doc">Dr. Sina Khaneki, MD, MPH</h2>
+        <p>
+          Dr. Khaneki is a board-certified Internal Medicine physician. He completed his Internal Medicine residency at Hurley Medical Center / Michigan State University, where he served as Ambulatory Clinic Chief Resident, and earned his Master of Public Health at Indiana University. He is a member of the American College of Physicians and the Obesity Medicine Association.
+        </p>
+        <p><a href="/about/" class="btn btn--ghost btn--sm">Read the full bio <Icon name="arrow" /></a> <a href="/reviews/" class="btn btn--ghost btn--sm">Patient reviews <Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  {Astro.slots.has('default') && (
+    <section class="section" aria-label="Additional links">
+      <div class="container center"><slot /></div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  <section class="section section--sand" aria-labelledby="of-faq">
+    <div class="narrow">
+      <div class="center reveal">
+        <p class="eyebrow">{city} FAQs</p>
+        <h2 id="of-faq">Questions About Our {city} Office</h2>
+      </div>
+      <div class="reveal" style="margin-top:2rem">
+        <FAQList faqs={office.faqs} />
+      </div>
+      <div class="center reveal" style="margin-top:2.25rem">
+        <a href={SITE.phoneHref} class="btn btn--gold btn--lg"><Icon name="phone" /> Call {SITE.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER OFFICE -->
+  <section class="section of-other" aria-label="Our other office">
+    <div class="container center">
+      <p class="eyebrow">Our Other Office</p>
+      <h2 class="of-h2-sm">{other.city} Office</h2>
+      <p class="lede">{other.line}</p>
+      <p><a href={other.path} class="btn btn--ghost">Visit our {other.city} office page <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .of-hero { position: relative; background: var(--ink); color: #d5dfe9; padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3.5rem, 6vw, 5.5rem); overflow: hidden; isolation: isolate; }
+  .of-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 18% center; z-index: -2; opacity: .3; }
+  .of-hero__overlay { position: absolute; inset: 0; z-index: -1; background: radial-gradient(900px 420px at 85% 15%, rgba(214,184,120,.22), transparent 65%), linear-gradient(105deg, rgba(20,43,71,.93) 0%, rgba(27,56,91,.84) 50%, rgba(20,43,71,.95) 100%); }
+  .of-hero__grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(2rem, 4.5vw, 4rem); align-items: center; }
+  @media (max-width: 980px) { .of-hero__grid { grid-template-columns: 1fr; } }
+  .of-crumbs { margin-bottom: 1rem; }
+  .of-pill { display: inline-flex; align-items: center; gap: .55rem; padding: .42rem .95rem; border-radius: 999px; background: rgba(214,184,120,.14); border: 1px solid rgba(214,184,120,.4); color: var(--gold-2); font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 1.15rem; }
+  .of-pill__dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #4cd97b; box-shadow: 0 0 0 4px rgba(76,217,123,.2); }
+  .of-hero h1 { color: #fff; font-size: clamp(2.2rem, 4.4vw, 3.6rem); margin-bottom: 1rem; }
+  .of-hero__lede { font-size: 1.1rem; line-height: 1.65; color: #d6e0eb; max-width: 58ch; }
+  .of-hero__ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.6rem 0 1.4rem; }
+  .of-hero__trust { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; font-size: .94rem; color: #e4ebf3; }
+  .of-hero__trust li { display: flex; align-items: center; gap: .55rem; }
+  .of-hero__trust :global(svg) { color: var(--gold-2); flex: none; }
+
+  .of-card { background: var(--ivory); color: var(--text); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid rgba(214,184,120,.45); padding: 1.75rem; }
+  .of-card__badge { display: inline-block; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; padding: .3rem .75rem; border-radius: 999px; background: var(--gold-grad); color: var(--ink); margin: 0 0 1rem; }
+  .of-card__addr { display: flex; gap: .75rem; font-style: normal; font-size: 1.05rem; line-height: 1.5; color: var(--ink); margin-bottom: 1.1rem; }
+  .of-card__addr :global(svg) { color: var(--gold); flex: none; margin-top: .2rem; }
+  .of-card__facts { margin: 0 0 1.25rem; display: grid; gap: .65rem; padding: 1rem 0; border-block: 1px solid var(--line); }
+  .of-card__facts div { display: grid; grid-template-columns: 7rem 1fr; gap: .5rem; font-size: .95rem; }
+  .of-card__facts dt { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-weight: 600; }
+  .of-card__facts dt :global(svg) { color: var(--gold); }
+  .of-card__facts dd { margin: 0; color: var(--ink); font-weight: 600; }
+  .of-card__facts a { color: inherit; }
+  .of-card__note { margin: .9rem 0 0; font-size: .82rem; color: var(--muted); text-align: center; }
+
+  .of-ways { margin-top: 2.5rem; }
+  .of-way { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); }
+  .of-way h3 { margin: 1rem 0 .6rem; }
+  .of-way__label { font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 1.25rem 0 .6rem; }
+  .of-way__note { margin: 1.1rem 0 0; font-size: .92rem; color: var(--muted); padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .of-ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .of-ticks li { display: flex; gap: .6rem; align-items: flex-start; }
+  .of-ticks :global(svg) { color: var(--gold); flex: none; margin-top: .25rem; }
+  .of-ticks--lg { gap: .8rem; margin: 1.25rem 0; font-size: 1.05rem; }
+  .of-notes { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; justify-content: center; font-size: .92rem; color: var(--muted); }
+  .of-notes li { display: flex; gap: .4rem; align-items: center; }
+  .of-notes :global(svg) { color: var(--gold); }
+
+  .of-avail { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 900px) { .of-avail { grid-template-columns: 1fr; } }
+  .of-small { font-size: .88rem; color: var(--muted); }
+  .link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--gold); text-decoration: underline; cursor: pointer; }
+  .of-price { background: var(--ink); color: #d4dee9; border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-lg); }
+  .of-price h3 { color: #fff; margin: .5rem 0 1.25rem; }
+  .of-price__tag { display: inline-block; margin: 0; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; padding: .3rem .75rem; border-radius: 999px; background: var(--gold-grad); color: var(--ink); }
+  .of-price__amt { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .of-price__amt strong { display: block; font-family: var(--font-display); font-size: 2.6rem; color: #fff; line-height: 1; }
+  .of-price__amt span { display: block; color: var(--gold-2); font-weight: 700; }
+  .of-price__amt small { display: block; color: #b9c6d4; }
+  .of-price__or { color: var(--gold-2); font-style: italic; }
+  .of-price .of-small { color: #b9c6d4; }
+  .of-price :global(.btn--ghost) { --fg: #fff; border-color: rgba(255,255,255,.3); }
+
+  .of-focus { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 900px) { .of-focus { grid-template-columns: 1fr; } }
+  .of-h3 { margin: 1.5rem 0 .75rem; font-size: 1.3rem; }
+  .of-links-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .of-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .55rem; }
+  .of-chips a { display: inline-block; padding: .55rem 1.05rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 600; }
+  .of-chips a:hover { border-color: var(--gold); color: var(--gold); }
+
+  .of-hoods { margin-top: 2.5rem; }
+  .of-hood { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  .of-hood h3 { display: flex; align-items: center; gap: .45rem; font-size: 1.35rem; margin: 0 0 .5rem; }
+  .of-hood h3 :global(svg) { color: var(--gold); }
+  .of-hood p { margin: 0 0 .9rem; color: var(--muted); font-size: .95rem; }
+  .of-hood__list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .of-hood__list li { padding: .35rem .8rem; border-radius: 999px; background: var(--ivory); border: 1px solid var(--gold-2); font-size: .86rem; color: var(--ink); font-weight: 600; }
+  .of-nearby { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; }
+  .of-nearby a { padding: .45rem 1rem; border-radius: 999px; background: #fff; border: 1px solid var(--gold-2); color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 600; }
+  .of-nearby a:hover { border-color: var(--gold); color: var(--gold); }
+  .of-nearby .of-nearby__all { background: transparent; border-style: dashed; }
+  .of-map-grid { margin-top: 3.5rem; display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  @media (max-width: 900px) { .of-map-grid { grid-template-columns: 1fr; } }
+  .of-h2-sm { font-size: clamp(1.7rem, 2.6vw, 2.1rem); }
+  .of-map__addr { font-style: normal; font-size: 1.1rem; line-height: 1.6; margin: .5rem 0 1rem; color: var(--ink); }
+  .of-map { width: 100%; height: 400px; border: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+
+  .of-doc { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .of-doc__img { border-radius: var(--radius-lg); box-shadow: var(--shadow); object-fit: cover; width: 260px; height: auto; }
+  @media (max-width: 760px) { .of-doc { grid-template-columns: 1fr; } .of-doc__img { width: 200px; } }
+  .of-other { background: var(--white); border-top: 1px solid var(--line); padding: clamp(3rem, 6vw, 4.5rem) 0; }
+</style>

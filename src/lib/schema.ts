@@ -156,6 +156,50 @@ export const serviceSchema = (o: { name: string; path: string; description: stri
   areaServed: SITE.areas.map((a) => `${a}, CA`),
 });
 
+/** Per-office LocalBusiness node (child of the sitewide clinic) for the two office landing pages. */
+export const officeSchema = (o: {
+  path: string;
+  name: string;
+  description: string;
+  address: { street: string; city: string; region: string; postal: string; country: string };
+  geo: { lat: number; lng: number };
+  directionsUrl: string;
+  areas: string[];
+}) => ({
+  '@type': ['MedicalClinic', 'LocalBusiness'],
+  '@id': `${SITE.url}${o.path}#office`,
+  name: o.name,
+  description: o.description,
+  url: `${SITE.url}${o.path}`,
+  telephone: SITE.phoneE164,
+  image: `${SITE.url}/images/og-image.jpg`,
+  priceRange: '$$$',
+  paymentAccepted: 'Cash, Check, Credit Card',
+  currenciesAccepted: 'USD',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: o.address.street,
+    addressLocality: o.address.city,
+    addressRegion: o.address.region,
+    postalCode: o.address.postal,
+    addressCountry: o.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: o.geo.lat, longitude: o.geo.lng },
+  hasMap: o.directionsUrl,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: SITE.hours.open,
+      closes: SITE.hours.close,
+    },
+  ],
+  medicalSpecialty: ['InternalMedicine', 'PrimaryCare'],
+  parentOrganization: { '@id': ORG_ID },
+  physician: { '@id': DOC_ID },
+  areaServed: o.areas.map((a) => ({ '@type': 'City', name: `${a}, CA` })),
+});
+
 export const definedTerms = (name: string, path: string, terms: { term: string; def: string }[]) =>
   terms.length
     ? {
